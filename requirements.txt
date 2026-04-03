@@ -1,0 +1,4 @@
+paramiko
+flask
+scapy
+customtkinter

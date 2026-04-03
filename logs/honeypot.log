@@ -1,0 +1,38 @@
+2026-03-24 04:31:21,088 - FTP_Service - INFO - FTP Honeypot listening on 0.0.0.0:2121
+2026-03-24 04:31:21,089 - HTTP_Service - INFO - HTTP Honeypot started on 0.0.0.0:8080
+2026-03-24 04:31:21,091 - SSH_Service - INFO - SSH Honeypot listening on 0.0.0.0:2222
+2026-03-24 04:31:21,092 - PCAP_Capture - INFO - Starting PCAP capture. Filter: tcp port 2121 or tcp port 2222 or tcp port 8080
+2026-03-24 04:31:26,798 - HTTP_Service - INFO - Connection from 127.0.0.1:40986 - Data: {'method': 'GET', 'url': 'http://127.0.0.1:8080/index.php?cmd=whoami', 'headers': {'Host': '127.0.0.1:8080', 'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'}, 'body': ''}
+2026-03-24 04:31:26,816 - HTTP_Service - WARNING - Payload from 127.0.0.1:40986 - Possible Exploit Attempt in URL: http://127.0.0.1:8080/index.php?cmd=whoami
+2026-03-24 04:31:26,831 - HTTP_Service - INFO - Connection from 127.0.0.1:40987 - Data: {'method': 'POST', 'url': 'http://127.0.0.1:8080/login', 'headers': {'Host': '127.0.0.1:8080', 'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '35', 'Content-Type': 'application/x-www-form-urlencoded'}, 'body': 'username=admin&password=password123'}
+2026-03-24 04:31:26,839 - HTTP_Service - WARNING - Payload from 127.0.0.1:40987 - {'username': 'admin', 'password': 'password123'}
+2026-03-24 04:31:26,848 - HTTP_Service - WARNING - Login attempt from 127.0.0.1 - User: unknown, Pass: unknown
+2026-03-24 04:31:27,869 - FTP_Service - INFO - Connection from 127.0.0.1:40988 - Data: Connected to FTP
+2026-03-24 04:31:27,893 - FTP_Service - WARNING - Payload from 127.0.0.1:40988 - USER admin
+2026-03-24 04:31:27,907 - FTP_Service - WARNING - Payload from 127.0.0.1:40988 - PASS 12345
+2026-03-24 04:31:27,920 - FTP_Service - WARNING - Login attempt from 127.0.0.1 - User: admin, Pass: 12345
+2026-03-24 04:31:27,948 - FTP_Service - INFO - Connection from 127.0.0.1:40989 - Data: Connected to FTP
+2026-03-24 04:31:27,962 - FTP_Service - WARNING - Payload from 127.0.0.1:40989 - USER admin
+2026-03-24 04:31:27,976 - FTP_Service - WARNING - Payload from 127.0.0.1:40989 - PASS 12345
+2026-03-24 04:31:27,993 - FTP_Service - WARNING - Login attempt from 127.0.0.1 - User: admin, Pass: 12345
+2026-03-24 04:31:28,028 - FTP_Service - INFO - Connection from 127.0.0.1:40990 - Data: Connected to FTP
+2026-03-24 04:31:28,044 - FTP_Service - WARNING - Payload from 127.0.0.1:40990 - USER admin
+2026-03-24 04:31:28,056 - FTP_Service - WARNING - Payload from 127.0.0.1:40990 - PASS 12345
+2026-03-24 04:31:28,069 - FTP_Service - WARNING - Login attempt from 127.0.0.1 - User: admin, Pass: 12345
+2026-03-24 04:31:28,096 - FTP_Service - INFO - Connection from 127.0.0.1:40991 - Data: Connected to FTP
+2026-03-24 04:31:28,108 - FTP_Service - WARNING - Payload from 127.0.0.1:40991 - USER admin
+2026-03-24 04:31:28,121 - FTP_Service - WARNING - Payload from 127.0.0.1:40991 - PASS 12345
+2026-03-24 04:31:28,182 - FTP_Service - WARNING - Login attempt from 127.0.0.1 - User: admin, Pass: 12345
+2026-03-24 04:31:28,201 - FTP_Service - INFO - Connection from 127.0.0.1:40992 - Data: Connected to FTP
+2026-03-24 04:31:28,214 - FTP_Service - WARNING - Payload from 127.0.0.1:40992 - USER admin
+2026-03-24 04:31:28,221 - FTP_Service - WARNING - Payload from 127.0.0.1:40992 - PASS 12345
+2026-03-24 04:31:28,228 - FTP_Service - WARNING - Login attempt from 127.0.0.1 - User: admin, Pass: 12345
+2026-03-24 04:31:28,250 - FTP_Service - INFO - Connection from 127.0.0.1:40994 - Data: Connected to FTP
+2026-03-24 04:31:28,265 - FTP_Service - WARNING - Payload from 127.0.0.1:40994 - USER admin
+2026-03-24 04:31:28,279 - FTP_Service - WARNING - Payload from 127.0.0.1:40994 - PASS 12345
+2026-03-24 04:31:28,291 - FTP_Service - WARNING - Login attempt from 127.0.0.1 - User: admin, Pass: 12345
+2026-03-24 04:31:29,827 - SSH_Service - INFO - Connection from 127.0.0.1:40995 - Data: SSH Connection initiated
+2026-03-24 04:31:29,847 - paramiko.transport - INFO - Connected (version 2.0, client paramiko_4.0.0)
+2026-03-24 04:31:29,887 - SSH_Service - WARNING - Login attempt from 127.0.0.1 - User: root, Pass: password
+2026-03-24 04:31:29,909 - paramiko.transport - INFO - Auth rejected (password).
+2026-03-24 04:31:31,118 - AlertEngine - ERROR - ALERT: IP=127.0.0.1 Risk=High Score=10 Desc=Brute force detected (8 attempts), Port scanning detected (Hit 3 services), Exploit payload detected (Matched: cmd=)
